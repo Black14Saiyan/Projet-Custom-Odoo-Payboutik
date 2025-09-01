@@ -1,0 +1,115 @@
+/*
+ * Point of Sale Module Overrides - Blue Theme
+ * ===========================================
+ * Specific overrides for the native point_of_sale module buttons
+ */
+
+/* ========== POS MODULE BUTTON OVERRIDES ========== */
+// Target POS specific button styles with maximum specificity
+
+// Payment screen buttons
+.pos .payment-screen .payment-buttons button.pay.validation.pay-order-button.btn-primary,
+.pos button.pay.validation.pay-order-button.btn-primary,
+button.pay.validation.pay-order-button.btn-primary.button.btn,
+.payment-screen button.pay.validation.pay-order-button,
+.pay-order-button.btn-primary {
+    background: #1667c6 !important;
+    background-color: #1667c6 !important;
+    border-color: #1667c6 !important;
+    color: white !important;
+    background-image: none !important;
+    
+    &:hover,
+    &:focus,
+    &:active {
+        background: #1359ab !important;
+        background-color: #1359ab !important;
+        border-color: #1359ab !important;
+        color: white !important;
+    }
+}
+
+// Session management buttons
+.pos .pos-content button.button.btn.btn-lg.btn-primary,
+.pos button.button.btn.btn-lg.btn-primary,
+button.button.btn.btn-lg.btn-primary,
+.pos button.button.highlight.btn.btn-lg.btn-primary,
+button.button.highlight.btn.btn-lg.btn-primary {
+    background: #1667c6 !important;
+    background-color: #1667c6 !important;
+    border-color: #1667c6 !important;
+    color: white !important;
+    background-image: none !important;
+    
+    &:hover,
+    &:focus,
+    &:active {
+        background: #1359ab !important;
+        background-color: #1359ab !important;
+        border-color: #1359ab !important;
+        color: white !important;
+    }
+}
+
+// Generic POS button overrides
+.pos .btn-primary,
+.pos button.btn-primary,
+.pos input.btn-primary,
+.pos .button.btn-primary {
+    background: #1667c6 !important;
+    background-color: #1667c6 !important;
+    border-color: #1667c6 !important;
+    color: white !important;
+    background-image: none !important;
+}
+
+// POS payment circle styling
+.pos .pay-circle,
+.payment-screen .pay-circle {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    
+    i {
+        color: white !important;
+    }
+}
+
+// Force override any POS-specific CSS variables
+.pos {
+    --primary: #1667c6 !important;
+    --bs-primary: #1667c6 !important;
+    --btn-primary-bg: #1667c6 !important;
+    --btn-primary-border-color: #1667c6 !important;
+    --btn-primary-hover-bg: #1359ab !important;
+    --btn-primary-hover-border-color: #1359ab !important;
+}
+
+// Additional fallback rules for stubborn buttons
+body .pos button[class*="btn-primary"],
+body .pos .btn-primary,
+body button.pay.validation.pay-order-button,
+body button.button.btn.btn-lg.btn-primary,
+body button.button.highlight.btn.btn-lg.btn-primary {
+    background: #1667c6 !important;
+    background-color: #1667c6 !important;
+    border-color: #1667c6 !important;
+    color: white !important;
+}
+
+/* ========== LOGO REPLACEMENT ========== */
+// Replace default Odoo logo with custom logo
+.pos-logo,
+img.pos-logo {
+    content: url('/theme_blue_custom/static/src/img/logo.png') !important;
+}
+
+// Alternative method using background image
+.pos-logo {
+    background: url('/theme_blue_custom/static/src/img/logo.png') no-repeat center !important;
+    background-size: contain !important;
+    
+    // Hide the original src image
+    &[src="/web/static/img/logo.png"] {
+        content: url('/theme_blue_custom/static/src/img/logo.png') !important;
+    }
+}

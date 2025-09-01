@@ -1,0 +1,89 @@
+/*
+ * Blue Theme Variables - Odoo Purple to Blue Replacement
+ * =====================================================
+ * Replaces Odoo's default purple (#71639e) with custom blue (#1667c6)
+ */
+
+/* ========== PRIMARY BLUE COLOR ========== */
+$blue-primary: #1667c6;  // Main blue replacing #71639e
+
+/* ========== BLUE VARIATIONS ========== */
+$blue-light: lighten($blue-primary, 15%);   // #4d8fd1 - Lighter blue
+$blue-lighter: lighten($blue-primary, 25%); // #73a5d8 - Very light blue
+$blue-dark: darken($blue-primary, 10%);     // #1359ab - Darker blue
+$blue-darker: darken($blue-primary, 20%);   // #104a90 - Very dark blue
+
+/* ========== ODOO CORE VARIABLES OVERRIDE ========== */
+$o-community-color: $blue-primary !default;
+$o-brand-primary: $blue-primary !default;
+$o-action: $blue-primary !default;
+$o-main-link-color: $blue-dark !default;
+
+/* Bootstrap primary override */
+$primary: $blue-primary !default;
+
+/* ========== STATE COLORS ========== */
+// Success - Green (harmonious with blue)
+$blue-success: #27ae60 !default;     // Fresh green
+$o-success: $blue-success !default;
+
+// Warning - Orange (complementary to blue)  
+$blue-warning: #f39c12 !default;     // Warm orange
+$o-warning: $blue-warning !default;
+
+// Danger - Red (unchanged as requested)
+$blue-danger: #dc3545 !default;      // Standard red
+$o-danger: $blue-danger !default;
+
+// Info - Cyan (harmonious with blue)
+$blue-info: #3498db !default;        // Light blue-cyan
+$o-info: $blue-info !default;
+
+/* ========== COMPLEMENTARY COLORS ========== */
+// Secondary color - Neutral grey
+$blue-secondary: #7f8c8d !default;   // Balanced grey
+$o-brand-secondary: $blue-secondary !default;
+
+// Accent colors harmonious with blue
+$blue-accent-1: #2c3e50 !default;    // Deep blue-grey
+$blue-accent-2: #34495e !default;    // Slate blue-grey
+$blue-accent-3: #95a5a6 !default;    // Light grey
+
+/* ========== BACKGROUND & UI COLORS ========== */
+$blue-bg-primary: lighten($blue-primary, 40%);    // #b3d1f2 - Very light blue bg
+$blue-bg-secondary: lighten($blue-primary, 45%);  // #c7ddf5 - Subtle blue bg
+$blue-border: lighten($blue-primary, 25%);        // #73a5d8 - Border color
+$blue-muted: mix($blue-primary, #6c757d, 25%);    // Muted blue-grey
+
+/* ========== HOVER & FOCUS STATES ========== */
+$blue-hover: $blue-dark;
+$blue-focus: rgba($blue-primary, 0.25);
+$blue-active: $blue-darker;
+
+/* ========== MAIN BG & SHADOW COLORS ========== */
+$o-main-bg-color: #f8f9fa !default;     // Keep light background
+$o-shadow-color: rgba($blue-primary, 0.15) !default;  // Blue-tinted shadow
+
+/* ========== CSS CUSTOM PROPERTIES ========== */
+:root {
+    // Primary blues
+    --blue-primary: #{$blue-primary};
+    --blue-light: #{$blue-light};
+    --blue-dark: #{$blue-dark};
+    --blue-bg-primary: #{$blue-bg-primary};
+    
+    // State colors
+    --blue-success: #{$blue-success};
+    --blue-warning: #{$blue-warning};
+    --blue-danger: #{$blue-danger};
+    --blue-info: #{$blue-info};
+    
+    // Interactive states
+    --blue-hover: #{$blue-hover};
+    --blue-focus: #{$blue-focus};
+    --blue-active: #{$blue-active};
+    
+    // Bootstrap override
+    --bs-primary: #{$blue-primary};
+    --primary: #{$blue-primary};
+}

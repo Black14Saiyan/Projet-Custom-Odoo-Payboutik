@@ -1,0 +1,493 @@
+/*
+ * Interface Components - Blue Theme
+ * =================================
+ * Styles for visual interface elements with blue theme
+ * Replaces purple #71639e with blue #1667c6
+ */
+
+/* ========== PROGRESS BARS ========== */
+.progress {
+    background-color: rgba($blue-primary, 0.1);
+    
+    .progress-bar {
+        background-color: $blue-primary !important;
+        transition: width 0.6s ease;
+        
+        &.bg-primary {
+            background-color: $blue-primary !important;
+        }
+        
+        &.bg-info {
+            background-color: $blue-info !important;
+        }
+        
+        // Animated progress bars
+        &.progress-bar-striped {
+            background-image: linear-gradient(45deg, 
+                rgba(255,255,255,.15) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255,255,255,.15) 50%, 
+                rgba(255,255,255,.15) 75%, 
+                transparent 75%, 
+                transparent);
+        }
+    }
+}
+
+// Odoo specific progress bars
+.o_progressbar {
+    .o_progress {
+        background-color: $blue-primary !important;
+    }
+    
+    .progress-bar {
+        background-color: $blue-primary !important;
+    }
+}
+
+/* ========== KANBAN COLUMNS AND CARDS ========== */
+// Kanban column highlights
+.o_kanban_view {
+    .o_kanban_group {
+        // Column hover effect
+        &:hover {
+            background-color: rgba($blue-primary, 0.03) !important;
+        }
+        
+        // Column header
+        .o_kanban_header {
+            border-bottom-color: rgba($blue-primary, 0.2);
+            
+            &:hover {
+                background-color: rgba($blue-primary, 0.05) !important;
+            }
+        }
+        
+        // Active/focused column
+        &.o_column_folded:hover,
+        &:focus-within {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 2px $blue-focus !important;
+        }
+    }
+    
+    // Kanban records
+    .o_kanban_record {
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba($blue-primary, 0.15) !important;
+        }
+        
+        &.o_kanban_record_active,
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 2px $blue-focus !important;
+        }
+        
+        // Kanban card colors
+        &.oe_kanban_color_0 { border-left: 3px solid $blue-primary !important; }
+        &.oe_kanban_color_1 { border-left: 3px solid $blue-info !important; }
+    }
+    
+    // Kanban dropdown menu - hover effects removed
+    .o_kanban_config {
+        .dropdown-menu {
+            // Hover effects removed for navigation bar
+        }
+    }
+}
+
+// Kanban quick create
+.o_kanban_quick_create {
+    border-color: $blue-primary !important;
+    
+    .o_kanban_add {
+        color: $blue-primary !important;
+        
+        &:hover {
+            color: $blue-dark !important;
+        }
+    }
+}
+
+/* ========== ICONS ACTIVE STATES ========== */
+// Font Awesome icons
+.fa,
+[class^="fa-"],
+[class*=" fa-"] {
+    &.text-primary,
+    &.o_button_icon.text-primary {
+        color: $blue-primary !important;
+    }
+    
+    &:hover {
+        &.o_button_icon,
+        &.btn-link {
+            color: $blue-primary !important;
+        }
+    }
+}
+
+// Odoo specific icons
+.o_icon {
+    &.o_icon_primary,
+    &:hover {
+        color: $blue-primary !important;
+    }
+}
+
+// Button icons
+.btn {
+    .fa,
+    .o_icon {
+        &:hover {
+            color: currentColor;
+        }
+    }
+}
+
+/* ========== MAIN NAVIGATION BAR ========== */
+// Main navbar background
+.o_main_navbar {
+    background-color: $blue-primary !important;
+    
+    // Ensure text and icons are white on blue background (except apps menu)
+    .o_menu_brand,
+    .o_nav_entry {
+        color: white !important;
+        
+        &:hover,
+        &:focus {
+            color: rgba(255, 255, 255, 0.8) !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+    }
+    
+    // Menu sections styling
+    .o_menu_sections {
+        // Main menu buttons (Tableau de bord, Commandes, Produits, etc.)
+        .o_nav_entry,
+        .dropdown-toggle {
+            background-color: $blue-primary !important;
+            color: white !important;
+            border: none !important;
+            
+            &:hover,
+            &:focus {
+                background-color: $blue-dark !important;
+                color: white !important;
+            }
+        }
+        
+        // Dropdown menus styling
+        .dropdown-menu {
+            background-color: $blue-primary !important;
+            border-color: $blue-dark !important;
+            
+            .dropdown-item {
+                background-color: $blue-primary !important;
+                color: white !important;
+                
+                &:hover,
+                &:focus,
+                &.focus {
+                    background-color: $blue-dark !important;
+                    color: white !important;
+                }
+            }
+        }
+    }
+    
+    // Apps menu icon and dropdown
+    .o_navbar_apps_menu {
+        .dropdown-toggle {
+            color: white !important;
+        }
+        
+        // Apps menu dropdown styling
+        .dropdown-menu {
+            background-color: white !important;
+            border-color: $blue-border !important;
+            
+            .dropdown-item {
+                background-color: white !important;
+                color: $blue-dark !important;
+                
+                &:hover,
+                &:focus,
+                &.focus {
+                    background-color: rgba($blue-primary, 0.1) !important;
+                    color: $blue-dark !important;
+                }
+            }
+        }
+    }
+    
+    // User menu and system tray
+    .o_menu_systray {
+        .dropdown-toggle,
+        button {
+            color: white !important;
+        }
+    }
+}
+
+// Active navigation icons - hover effects removed
+.o_navbar_apps_menu .dropdown-toggle,
+.o_main_navbar .o_menu_toggle {
+    &.show {
+        color: white !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+}
+
+/* ========== SWITCHES AND TOGGLES ========== */
+// Bootstrap switches
+.form-switch {
+    .form-check-input {
+        &:checked {
+            background-color: $blue-primary !important;
+            border-color: $blue-primary !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e") !important;
+        }
+        
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.25rem $blue-focus !important;
+        }
+    }
+}
+
+// Odoo custom switches
+.o_switch {
+    input[type="checkbox"] {
+        &:checked + .slider {
+            background-color: $blue-primary !important;
+        }
+        
+        &:focus + .slider {
+            box-shadow: 0 0 1px $blue-primary !important;
+        }
+    }
+    
+    .slider {
+        &:before {
+            background-color: white;
+        }
+    }
+}
+
+// Toggle buttons
+.btn-group-toggle {
+    .btn {
+        &.active,
+        &:active {
+            background-color: $blue-primary !important;
+            border-color: $blue-primary !important;
+            color: white !important;
+        }
+    }
+}
+
+/* ========== GRAPHS AND CHARTS ========== */
+// Chart.js canvas styling
+.o_graph_canvas_container {
+    canvas {
+        &:focus {
+            outline: 2px solid $blue-focus !important;
+        }
+    }
+}
+
+// Graph legend
+.o_graph_legend {
+    .o_graph_legend_item {
+        &:hover {
+            background-color: rgba($blue-primary, 0.1) !important;
+        }
+        
+        &.active {
+            background-color: $blue-bg-primary !important;
+            border-color: $blue-primary !important;
+        }
+    }
+}
+
+// Pivot table active elements
+.o_pivot_table {
+    .o_pivot_header_cell_opened,
+    .o_pivot_header_cell_closed:hover {
+        background-color: rgba($blue-primary, 0.1) !important;
+        color: $blue-dark !important;
+    }
+    
+    .o_pivot_measure_row:hover {
+        background-color: rgba($blue-primary, 0.05) !important;
+    }
+}
+
+/* ========== DATA ELEMENTS ========== */
+// List view selections
+.o_list_view {
+    .o_data_row {
+        &.o_selected_row {
+            background-color: $blue-bg-primary !important;
+        }
+        
+        &:hover {
+            background-color: rgba($blue-primary, 0.05) !important;
+        }
+    }
+    
+    .o_list_record_selector {
+        &:hover {
+            background-color: rgba($blue-primary, 0.1) !important;
+        }
+    }
+}
+
+// Tree view expand/collapse
+.o_tree_view {
+    .o_tree_expand,
+    .o_tree_collapse {
+        &:hover {
+            color: $blue-primary !important;
+            background-color: rgba($blue-primary, 0.1) !important;
+        }
+    }
+}
+
+// Data tables
+.table {
+    .table-primary {
+        background-color: $blue-bg-primary !important;
+        border-color: $blue-border !important;
+    }
+    
+    .table-active {
+        background-color: rgba($blue-primary, 0.1) !important;
+    }
+}
+
+/* ========== BADGES AND INDICATORS ========== */
+.badge {
+    &.badge-primary,
+    &.bg-primary {
+        background-color: $blue-primary !important;
+        color: white !important;
+    }
+    
+    &.badge-info,
+    &.bg-info {
+        background-color: $blue-info !important;
+        color: white !important;
+    }
+}
+
+// Status indicators
+.o_status {
+    &.o_status_primary {
+        background-color: $blue-primary !important;
+    }
+    
+    &.o_status_info {
+        background-color: $blue-info !important;
+    }
+}
+
+// Priority stars
+.o_priority {
+    .fa-star,
+    .fa-star-o {
+        &:hover,
+        &.fa-star {
+            color: $blue-primary !important;
+        }
+    }
+}
+
+/* ========== CALENDAR ELEMENTS ========== */
+.o_calendar_view {
+    .fc-event {
+        &.fc-event-primary {
+            background-color: $blue-primary !important;
+            border-color: $blue-dark !important;
+        }
+        
+        &:hover {
+            filter: brightness(1.1);
+        }
+    }
+    
+    .fc-button-primary {
+        background-color: $blue-primary !important;
+        border-color: $blue-primary !important;
+        
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: $blue-dark !important;
+            border-color: $blue-dark !important;
+        }
+    }
+}
+
+/* ========== TIMELINE AND GANTT ========== */
+.o_timeline_view,
+.o_gantt_view {
+    .o_timeline_header,
+    .o_gantt_header {
+        background-color: rgba($blue-primary, 0.05) !important;
+        border-color: rgba($blue-primary, 0.2) !important;
+    }
+    
+    .o_timeline_item,
+    .o_gantt_pill {
+        &.o_timeline_item_primary,
+        &.o_gantt_pill_primary {
+            background-color: $blue-primary !important;
+            color: white !important;
+        }
+        
+        &:hover {
+            filter: brightness(1.05);
+        }
+    }
+}
+
+/* ========== SPINNERS AND LOADERS ========== */
+.o_loading {
+    .fa-circle-o-notch,
+    .fa-spinner {
+        color: $blue-primary !important;
+    }
+}
+
+.spinner-border {
+    &.text-primary {
+        color: $blue-primary !important;
+    }
+}
+
+/* ========== TOOLTIPS AND POPOVERS ========== */
+.tooltip {
+    .tooltip-inner {
+        background-color: rgba($blue-primary, 0.9) !important;
+    }
+    
+    &.bs-tooltip-top .tooltip-arrow::before {
+        border-top-color: rgba($blue-primary, 0.9) !important;
+    }
+    
+    &.bs-tooltip-bottom .tooltip-arrow::before {
+        border-bottom-color: rgba($blue-primary, 0.9) !important;
+    }
+}
+
+.popover {
+    .popover-header {
+        background-color: $blue-bg-primary !important;
+        border-color: $blue-border !important;
+    }
+}

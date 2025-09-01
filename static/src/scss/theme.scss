@@ -1,0 +1,171 @@
+/*
+ * Blue Custom Theme - Complete Purple to Blue Transformation
+ * =========================================================
+ * 🎯 OBJECTIVE: Replace Odoo's purple (#71639e) with blue (#1667c6) EVERYWHERE
+ * 
+ * This theme systematically replaces ALL instances of Odoo's default purple color
+ * with a custom blue throughout the entire interface including:
+ * - Primary buttons and actions
+ * - Links and interactive elements  
+ * - Form field focus states
+ * - Progress bars and visual indicators
+ * - Kanban columns and UI highlights
+ * - Icons, switches, and data elements
+ */
+
+/* ========== CORE VARIABLE OVERRIDES ========== */
+// 🔥 CRITICAL: Override Odoo's root color variables BEFORE any imports
+$o-community-color: #1667c6 !default;
+$o-brand-primary: #1667c6 !default;
+$o-action: #1667c6 !default;
+$o-main-link-color: darken(#1667c6, 5%) !default;
+
+// Bootstrap override
+$primary: #1667c6 !default;
+
+/* ========== COMPONENTS IMPORTED VIA MANIFEST ========== */
+// Les fichiers sont importés dans le bon ordre via __manifest__.py :
+// 1. variables.scss - Variables de couleurs
+// 2. components/interactive.scss - Boutons, liens, navigation  
+// 3. components/forms.scss - Champs, validation, dropdowns
+// 4. components/interface.scss - Barres de progression, kanban, charts
+// 5. theme.scss - Ce fichier avec les overrides finaux
+
+/* ========== CSS CUSTOM PROPERTIES - RUNTIME OVERRIDES ========== */
+:root {
+    // Core blue overrides
+    --primary: #1667c6 !important;
+    --bs-primary: #1667c6 !important;
+    
+    // Ensure Bootstrap variables are overridden
+    --bs-blue: #1667c6 !important;
+    
+    // Odoo specific CSS variables (if any exist)
+    --o-brand-primary: #1667c6 !important;
+    --o-community-color: #1667c6 !important;
+    --o-action-color: #1667c6 !important;
+}
+
+/* ========== GLOBAL UTILITY OVERRIDES ========== */
+// Ensure ALL primary utilities use blue
+.text-primary {
+    color: #1667c6 !important;
+}
+
+.bg-primary {
+    background-color: #1667c6 !important;
+}
+
+.border-primary {
+    border-color: #1667c6 !important;
+}
+
+.link-primary {
+    color: #1667c6 !important;
+    
+    &:hover,
+    &:focus {
+        color: darken(#1667c6, 10%) !important;
+    }
+}
+
+/* ========== AGGRESSIVE BUTTON OVERRIDES ========== */
+// Force all primary buttons to use blue - maximum specificity
+*[class*="btn-primary"],
+*.btn-primary,
+button.btn-primary,
+input.btn-primary,
+.button.btn-primary {
+    background-color: #1667c6 !important;
+    border-color: #1667c6 !important;
+    color: white !important;
+    background-image: none !important;
+    
+    &:hover,
+    &:focus,
+    &:active,
+    &.active,
+    &.focus {
+        background-color: #1359ab !important;
+        border-color: #1359ab !important;
+        color: white !important;
+        background-image: none !important;
+    }
+    
+    &:disabled,
+    &.disabled {
+        background-color: rgba(22, 103, 198, 0.6) !important;
+        border-color: rgba(22, 103, 198, 0.6) !important;
+    }
+}
+
+/* ========== FINAL VERIFICATION OVERRIDES ========== */
+// 🔍 Catch any remaining purple elements that might have been missed
+*[style*="#71639e"],
+*[style*="rgb(113, 99, 158)"] {
+    color: #1667c6 !important;
+    background-color: transparent !important;
+}
+
+// Override any inline styles or dynamic colors
+.o_field_widget,
+.o_form_view,
+.o_list_view,
+.o_kanban_view {
+    --color-primary: #1667c6 !important;
+}
+
+/* ========== PURPLE ELIMINATION VERIFICATION ========== */
+/*
+ * 🚫 PURPLE COLORS TO BE REPLACED:
+ * - #71639e (main Odoo purple)
+ * - rgb(113, 99, 158) (same color in RGB)
+ * - Any variations or computed versions
+ * 
+ * ✅ BLUE REPLACEMENT:
+ * - #1667c6 (main blue)
+ * - #1359ab (darken 10%)
+ * - #4d8fd1 (lighten 15%)
+ * - All variations defined in variables.scss
+ */
+
+/* ========== INSTALLATION INSTRUCTIONS ========== */
+/*
+ * 🚀 INSTALLATION STEPS:
+ * 
+ * 1. Copy this module to custom-addons/theme_blue_custom/
+ * 
+ * 2. Update addons path in your Odoo configuration:
+ *    --addons-path=addons,custom-addons
+ * 
+ * 3. Restart Odoo server:
+ *    python3 odoo-bin --addons-path=addons,custom-addons --database=your_db
+ * 
+ * 4. Install the module:
+ *    - Go to Apps menu
+ *    - Remove "Apps" filter
+ *    - Search for "Blue Custom Theme"
+ *    - Click Install
+ * 
+ * 5. Clear browser cache and refresh
+ * 
+ * 6. Verify transformation:
+ *    - All buttons should be blue #1667c6
+ *    - Links should be blue
+ *    - Form focus states should be blue
+ *    - Progress bars should be blue
+ *    - No purple elements should remain
+ * 
+ * 🔧 TROUBLESHOOTING:
+ * - If some elements remain purple, check browser cache
+ * - Ensure module is properly installed and activated
+ * - Check browser dev tools for any CSS conflicts
+ * - Verify assets are being loaded correctly
+ * 
+ * ✅ SUCCESS INDICATORS:
+ * - Primary buttons are blue #1667c6
+ * - Form field focus borders are blue
+ * - Progress bars are blue
+ * - Kanban highlights are blue
+ * - All interactive elements use blue theme
+ */

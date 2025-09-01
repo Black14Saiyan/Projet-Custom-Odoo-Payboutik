@@ -1,0 +1,357 @@
+/*
+ * Forms Components - Blue Theme
+ * =============================
+ * Styles for all form elements with blue theme
+ * Replaces purple #71639e with blue #1667c6
+ */
+
+/* ========== INPUT FIELDS - ACTIVE BORDERS ========== */
+.form-control,
+.form-select,
+textarea.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+    border-color: #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    
+    &:focus {
+        border-color: $blue-primary !important;
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem $blue-focus !important;
+    }
+    
+    &:focus-within {
+        border-color: $blue-primary !important;
+        box-shadow: 0 0 0 0.2rem $blue-focus !important;
+    }
+}
+
+/* ========== CARET COLOR - BLUE CURSOR ========== */
+.form-control,
+.form-select,
+textarea.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+[contenteditable="true"] {
+    caret-color: $blue-primary !important;
+}
+
+/* ========== ODOO SPECIFIC INPUT FIELDS ========== */
+// Odoo field widgets
+.o_field_widget {
+    input,
+    textarea,
+    select {
+        caret-color: $blue-primary !important;
+        
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+    
+    // Many2one field focus
+    &.o_field_many2one {
+        .o_input {
+            &:focus,
+            &:focus-within {
+                border-color: $blue-primary !important;
+                box-shadow: 0 0 0 0.2rem $blue-focus !important;
+            }
+        }
+    }
+    
+    // Char and text fields
+    &.o_field_char,
+    &.o_field_text {
+        input,
+        textarea {
+            &:focus {
+                border-color: $blue-primary !important;
+                box-shadow: 0 0 0 0.2rem $blue-focus !important;
+            }
+        }
+    }
+}
+
+/* ========== SELECT2 DROPDOWNS ========== */
+// Select2 container focus
+.select2-container {
+    &.select2-container--focus {
+        .select2-selection {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+    
+    // Select2 selection styling
+    .select2-selection {
+        border-color: #ced4da;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        
+        &:focus,
+        &:focus-within {
+            border-color: $blue-primary !important;
+            outline: 0;
+        }
+    }
+}
+
+// Select2 dropdown results
+.select2-dropdown {
+    border-color: $blue-primary !important;
+    
+    .select2-results {
+        .select2-results__option {
+            &:hover,
+            &[aria-selected="true"] {
+                background-color: rgba($blue-primary, 0.1) !important;
+                color: $blue-dark !important;
+            }
+            
+            &.select2-results__option--highlighted {
+                background-color: $blue-primary !important;
+                color: white !important;
+            }
+        }
+    }
+    
+    .select2-search {
+        .select2-search__field {
+            caret-color: $blue-primary !important;
+            
+            &:focus {
+                border-color: $blue-primary !important;
+                box-shadow: 0 0 0 0.2rem $blue-focus !important;
+            }
+        }
+    }
+}
+
+/* ========== FORM VALIDATION STATES ========== */
+// Valid state with blue accent
+.form-control,
+.form-select {
+    &.is-valid {
+        border-color: $blue-success !important;
+        
+        &:focus {
+            border-color: $blue-success !important;
+            box-shadow: 0 0 0 0.2rem rgba($blue-success, 0.25) !important;
+        }
+    }
+    
+    &.is-invalid {
+        border-color: $blue-danger !important;
+        
+        &:focus {
+            border-color: $blue-danger !important;
+            box-shadow: 0 0 0 0.2rem rgba($blue-danger, 0.25) !important;
+        }
+    }
+}
+
+// Validation feedback
+.valid-feedback {
+    color: $blue-success !important;
+}
+
+.invalid-feedback {
+    color: $blue-danger !important;
+}
+
+/* ========== CHECKBOXES AND RADIOS ========== */
+.form-check-input {
+    &:checked {
+        background-color: $blue-primary !important;
+        border-color: $blue-primary !important;
+    }
+    
+    &:focus {
+        border-color: $blue-primary !important;
+        box-shadow: 0 0 0 0.2rem $blue-focus !important;
+    }
+    
+    &:checked:focus {
+        background-color: $blue-dark !important;
+        border-color: $blue-dark !important;
+    }
+}
+
+// Custom Odoo checkboxes
+.o_checkbox {
+    input[type="checkbox"] {
+        &:checked {
+            background-color: $blue-primary !important;
+            border-color: $blue-primary !important;
+        }
+        
+        &:focus {
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+}
+
+/* ========== INPUT GROUPS ========== */
+.input-group {
+    .form-control,
+    .form-select {
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+            z-index: 3;
+        }
+    }
+    
+    .input-group-text {
+        border-color: #ced4da;
+        
+        &:focus-within {
+            border-color: $blue-primary !important;
+        }
+    }
+}
+
+/* ========== FLOATING LABELS ========== */
+.form-floating {
+    .form-control,
+    .form-select {
+        &:focus,
+        &:not(:placeholder-shown) {
+            border-color: $blue-primary !important;
+            
+            ~ label {
+                color: $blue-primary !important;
+            }
+        }
+        
+        &:focus {
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+}
+
+/* ========== ODOO SPECIFIC FORM ELEMENTS ========== */
+// Odoo field focus indicators
+.o_field_widget {
+    &.o_field_invalid {
+        .o_input,
+        input,
+        textarea,
+        select {
+            border-color: $blue-danger !important;
+        }
+    }
+    
+    &:focus-within {
+        .o_input {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+}
+
+// Form field labels when focused
+.o_form_label:focus-within,
+.o_field_widget:focus-within + .o_form_label {
+    color: $blue-primary !important;
+}
+
+// Date picker focus
+.o_datepicker {
+    .o_input {
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+}
+
+// Odoo autocomplete dropdown
+.ui-autocomplete {
+    .ui-menu-item {
+        &:hover,
+        &.ui-state-focus {
+            background-color: rgba($blue-primary, 0.1) !important;
+            color: $blue-dark !important;
+            border-color: transparent !important;
+        }
+        
+        &.ui-state-active {
+            background-color: $blue-primary !important;
+            color: white !important;
+            border-color: $blue-primary !important;
+        }
+    }
+}
+
+/* ========== FORM BUTTONS IN INPUT CONTEXT ========== */
+.o_input_dropdown {
+    .dropdown-toggle {
+        &:focus {
+            border-color: $blue-primary !important;
+            box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        }
+    }
+}
+
+// Field buttons (calendar, search icons, etc.)
+.o_field_widget {
+    .fa,
+    .btn {
+        &:hover {
+            color: $blue-primary !important;
+        }
+        
+        &:focus {
+            color: $blue-dark !important;
+            outline: 2px solid $blue-focus !important;
+        }
+    }
+}
+
+/* ========== RANGE INPUTS ========== */
+input[type="range"] {
+    &:focus {
+        outline: none;
+        
+        &::-webkit-slider-thumb {
+            box-shadow: 0 0 0 0.2rem $blue-focus;
+        }
+        
+        &::-moz-range-thumb {
+            box-shadow: 0 0 0 0.2rem $blue-focus;
+        }
+    }
+    
+    &::-webkit-slider-thumb {
+        background-color: $blue-primary;
+        border-color: $blue-primary;
+    }
+    
+    &::-moz-range-thumb {
+        background-color: $blue-primary;
+        border-color: $blue-primary;
+    }
+    
+    &::-webkit-slider-track {
+        background-color: rgba($blue-primary, 0.2);
+    }
+    
+    &::-moz-range-track {
+        background-color: rgba($blue-primary, 0.2);
+    }
+}

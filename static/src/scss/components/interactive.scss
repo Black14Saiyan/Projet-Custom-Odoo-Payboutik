@@ -1,0 +1,303 @@
+/*
+ * Interactive Components - Blue Theme
+ * ==================================
+ * Styles for all interactive elements that use $o-brand-primary
+ * Replaces purple #71639e with blue #1667c6
+ */
+
+/* ========== PRIMARY BUTTONS ========== */
+.btn-primary {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+    color: white !important;
+    
+    &:hover {
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+        color: white !important;
+    }
+    
+    &:focus,
+    &.focus {
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+        box-shadow: 0 0 0 0.2rem $blue-focus !important;
+        color: white !important;
+    }
+    
+    &:active,
+    &.active,
+    .show > &.dropdown-toggle {
+        background-color: $blue-active !important;
+        border-color: $blue-active !important;
+        color: white !important;
+    }
+    
+    &:disabled,
+    &.disabled {
+        background-color: rgba($blue-primary, 0.6) !important;
+        border-color: rgba($blue-primary, 0.6) !important;
+        opacity: 0.65;
+    }
+}
+
+/* ========== POINT OF SALE SPECIFIC BUTTONS ========== */
+// Payment buttons and POS specific buttons with maximum specificity
+button.pay.validation.pay-order-button.btn-primary,
+button.button.btn.btn-lg.btn-primary,
+button.button.highlight.btn.btn-lg.btn-primary,
+.pay-order-button.btn-primary,
+.payment-button.btn-primary,
+.validation.btn-primary,
+button.btn-primary.button,
+.btn.btn-primary,
+.btn-primary.btn {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+    color: white !important;
+    background-image: none !important;
+    
+    &:hover,
+    &:focus,
+    &.focus,
+    &:active,
+    &.active {
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+        color: white !important;
+        background-image: none !important;
+    }
+}
+
+// Extra specific rules for stubborn buttons
+.pay.validation.pay-order-button {
+    background: $blue-primary !important;
+    background-color: $blue-primary !important;
+    border: 1px solid $blue-primary !important;
+    
+    &:hover,
+    &:focus,
+    &:active {
+        background: $blue-hover !important;
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+    }
+}
+
+// Session buttons
+button[class*="btn-primary"] {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+    color: white !important;
+    
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+    }
+}
+
+// POS payment circle icon
+.pay-circle {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    
+    i {
+        color: white !important;
+    }
+}
+
+/* ========== LINKS AND ACTIONS ========== */
+// Main links using $o-action
+a {
+    &.btn-link,
+    &.o_form_uri,
+    &.o_field_widget,
+    &:not(.btn):not(.nav-link):not(.dropdown-item) {
+        color: $blue-primary !important;
+        
+        &:hover,
+        &:focus {
+            color: $blue-dark !important;
+            text-decoration: underline;
+        }
+    }
+}
+
+// Specific link classes
+.o_field_widget.o_field_many2one a,
+.o_form_uri {
+    color: $blue-primary !important;
+    
+    &:hover {
+        color: $blue-dark !important;
+    }
+}
+
+// Action buttons and clickable elements
+.o_list_button,
+.o_kanban_button,
+.btn-link {
+    color: $blue-primary !important;
+    
+    &:hover,
+    &:focus {
+        color: $blue-dark !important;
+    }
+}
+
+/* ========== FOCUS STATES ========== */
+// Form elements focus
+.form-control:focus,
+.form-select:focus,
+textarea.form-control:focus {
+    border-color: $blue-primary !important;
+    box-shadow: 0 0 0 0.2rem $blue-focus !important;
+}
+
+// Custom focus outline
+*:focus {
+    outline: 2px solid $blue-focus !important;
+    outline-offset: 2px;
+}
+
+// Remove default focus for elements with custom styling
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+}
+
+/* ========== HOVER STATES ========== */
+// Generic hover for clickable elements
+.o_clickable:hover,
+.o_selectable:hover,
+[role="button"]:hover {
+    background-color: rgba($blue-primary, 0.1) !important;
+}
+
+// List item hover
+.o_data_row:hover,
+.o_list_record_selector:hover {
+    background-color: rgba($blue-primary, 0.05) !important;
+}
+
+/* ========== ACTIVE/SELECTED STATES ========== */
+// Active navigation items
+.nav-link.active,
+.navbar-nav .nav-link.active {
+    color: $blue-primary !important;
+    border-bottom-color: $blue-primary !important;
+}
+
+// Selected items
+.o_selected_row,
+.o_data_row.o_selected_row {
+    background-color: $blue-bg-primary !important;
+    border-color: $blue-primary !important;
+}
+
+// Checkbox and radio checked states
+.form-check-input:checked {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+}
+
+/* ========== DROPDOWN AND MENU ITEMS ========== */
+.dropdown-item {
+    // Hover effects removed for navigation bar
+    
+    &.active,
+    &:active {
+        background-color: $blue-primary !important;
+        color: white !important;
+    }
+}
+
+/* ========== TABS AND NAVIGATION ========== */
+.nav-tabs {
+    .nav-link {
+        &:hover,
+        &:focus {
+            border-color: transparent transparent $blue-border transparent;
+            color: $blue-primary !important;
+        }
+        
+        &.active {
+            color: $blue-primary !important;
+            border-color: $blue-border $blue-border white $blue-border;
+        }
+    }
+}
+
+.nav-pills {
+    .nav-link {
+        &:hover,
+        &:focus {
+            background-color: rgba($blue-primary, 0.1) !important;
+            color: $blue-primary !important;
+        }
+        
+        &.active {
+            background-color: $blue-primary !important;
+            color: white !important;
+        }
+    }
+}
+
+/* ========== BADGES AND LABELS ========== */
+.badge {
+    &.badge-primary,
+    &.bg-primary {
+        background-color: $blue-primary !important;
+        color: white !important;
+    }
+    
+    &.badge-info,
+    &.bg-info {
+        background-color: $blue-info !important;
+        color: white !important;
+    }
+}
+
+/* ========== PROGRESS BARS ========== */
+.progress-bar {
+    &.bg-primary,
+    &:not([class*="bg-"]) {
+        background-color: $blue-primary !important;
+    }
+}
+
+/* ========== ODOO SPECIFIC INTERACTIVE ELEMENTS ========== */
+// Kanban column highlights
+.o_kanban_view .o_kanban_group:hover {
+    background-color: rgba($blue-primary, 0.02) !important;
+}
+
+// Form buttons
+.o_form_button_edit,
+.o_form_button_create,
+.oe_highlight {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+    color: white !important;
+    
+    &:hover {
+        background-color: $blue-hover !important;
+        border-color: $blue-hover !important;
+    }
+}
+
+// Status bar active state
+.o_statusbar_status > .btn.btn-primary {
+    background-color: $blue-primary !important;
+    border-color: $blue-primary !important;
+}
+
+// Search panel active filters
+.o_search_panel .o_search_panel_filter_value:hover,
+.o_search_panel .o_search_panel_filter_value.active {
+    background-color: rgba($blue-primary, 0.1) !important;
+    color: $blue-primary !important;
+}
